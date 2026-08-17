@@ -1,0 +1,2282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>For Khushiiiii 💜</title>
+
+  <style>
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #090014;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    /* =========================
+       BACKGROUND
+    ========================= */
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+
+      background:
+        radial-gradient(
+          circle at 20% 20%,
+          rgba(174, 79, 255, 0.18),
+          transparent 25%
+        ),
+        radial-gradient(
+          circle at 80% 70%,
+          rgba(255, 80, 190, 0.12),
+          transparent 25%
+        );
+
+      z-index: -2;
+    }
+
+    .stars {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .star {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: white;
+      border-radius: 50%;
+      opacity: 0.7;
+
+      animation:
+        twinkle 3s infinite ease-in-out;
+    }
+
+    @keyframes twinkle {
+
+      0%,
+      100% {
+        opacity: 0.2;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 1;
+        transform: scale(1.7);
+      }
+    }
+
+    /* =========================
+       GENERAL
+    ========================= */
+
+    section {
+      min-height: 100vh;
+      padding: 90px 20px;
+
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+
+      text-align: center;
+    }
+
+    .small-text {
+      color: #cba7e8;
+      font-size: 14px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .purple {
+      color: #d9a3ff;
+    }
+
+    .pink {
+      color: #ff9ddd;
+    }
+
+    .glow {
+      text-shadow:
+        0 0 10px rgba(205, 120, 255, 0.7),
+        0 0 30px rgba(205, 120, 255, 0.4);
+    }
+
+    /* =========================
+       HERO
+    ========================= */
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero h1 {
+      font-size: clamp(55px, 12vw, 110px);
+      font-weight: 700;
+
+      background:
+        linear-gradient(
+          135deg,
+          #ffffff,
+          #e3b5ff,
+          #ff9ddd
+        );
+
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+
+      animation: titleGlow 4s infinite ease-in-out;
+    }
+
+    @keyframes titleGlow {
+
+      0%,
+      100% {
+        filter:
+          drop-shadow(
+            0 0 5px
+            rgba(211, 133, 255, 0.3)
+          );
+      }
+
+      50% {
+        filter:
+          drop-shadow(
+            0 0 25px
+            rgba(211, 133, 255, 0.7)
+          );
+      }
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin: 20px auto 35px;
+
+      color: #d8c7e2;
+      font-size: 18px;
+      line-height: 1.8;
+    }
+
+    .heart {
+      color: #ff8bdc;
+
+      display: inline-block;
+
+      animation:
+        heartbeat 1.5s infinite;
+    }
+
+    @keyframes heartbeat {
+
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      15% {
+        transform: scale(1.25);
+      }
+
+      30% {
+        transform: scale(1);
+      }
+
+      45% {
+        transform: scale(1.15);
+      }
+    }
+
+    /* =========================
+       BUTTON
+    ========================= */
+
+    .btn {
+      border: none;
+
+      padding: 15px 30px;
+
+      border-radius: 50px;
+
+      background:
+        linear-gradient(
+          135deg,
+          #9c4dff,
+          #e65fc4
+        );
+
+      color: white;
+
+      font-size: 16px;
+
+      cursor: pointer;
+
+      box-shadow:
+        0 0 25px
+        rgba(180, 70, 255, 0.35);
+
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      transform:
+        translateY(-3px)
+        scale(1.04);
+
+      box-shadow:
+        0 0 40px
+        rgba(210, 90, 255, 0.6);
+    }
+
+    /* =========================
+       TITLES
+    ========================= */
+
+    .section-title {
+      font-size:
+        clamp(35px, 6vw, 60px);
+
+      margin-bottom: 15px;
+    }
+
+    .section-subtitle {
+      color: #bba9c5;
+
+      margin-bottom: 45px;
+
+      max-width: 600px;
+
+      line-height: 1.7;
+    }
+
+    /* =========================
+       LOVE LETTER
+    ========================= */
+
+    .letter {
+      max-width: 700px;
+
+      padding: 40px;
+
+      border:
+        1px solid
+        rgba(210, 150, 255, 0.2);
+
+      border-radius: 25px;
+
+      background:
+        rgba(255, 255, 255, 0.045);
+
+      backdrop-filter: blur(12px);
+
+      box-shadow:
+        0 0 50px
+        rgba(130, 50, 200, 0.12);
+
+      text-align: left;
+
+      line-height: 1.9;
+
+      color: #eadff0;
+
+      font-size: 17px;
+    }
+
+    .letter .signature {
+      margin-top: 25px;
+
+      text-align: right;
+
+      color: #d99cff;
+
+      font-size: 20px;
+
+      font-style: italic;
+    }
+
+    /* =========================
+       PLAYFUL METER
+    ========================= */
+
+    .meter-box {
+      width: min(100%, 650px);
+
+      padding: 40px 25px;
+
+      border-radius: 30px;
+
+      background:
+        rgba(255, 255, 255, 0.045);
+
+      border:
+        1px solid
+        rgba(220, 150, 255, 0.2);
+
+      box-shadow:
+        0 0 50px
+        rgba(150, 50, 220, 0.12);
+    }
+
+    .meter-emoji {
+      font-size: 60px;
+      margin-bottom: 15px;
+    }
+
+    .meter-box h2 {
+      color: #e3b5ff;
+      margin-bottom: 25px;
+    }
+
+    .meter {
+      height: 20px;
+
+      background:
+        rgba(255, 255, 255, 0.08);
+
+      border-radius: 20px;
+
+      overflow: hidden;
+
+      margin-bottom: 15px;
+    }
+
+    .meter-fill {
+      width: 87%;
+      height: 100%;
+
+      border-radius: 20px;
+
+      background:
+        linear-gradient(
+          90deg,
+          #9c4dff,
+          #ff72d0
+        );
+
+      transition:
+        width 0.5s ease;
+
+      box-shadow:
+        0 0 20px
+        rgba(220, 90, 255, 0.5);
+    }
+
+    .meter-box p {
+      color: #bcaac5;
+      margin-bottom: 25px;
+    }
+
+    .meter-result {
+      margin-top: 25px;
+
+      color: #e8c7ff !important;
+
+      font-size: 16px;
+
+      line-height: 1.7;
+    }
+
+    /* =========================
+       PHD CERTIFICATE
+    ========================= */
+
+    .phd-section {
+      padding-top: 100px;
+      padding-bottom: 100px;
+    }
+
+    .certificate-wrapper {
+      width: min(100%, 1050px);
+
+      padding: 14px;
+
+      border-radius: 8px;
+
+      background:
+        linear-gradient(
+          135deg,
+          #8e5ac7,
+          #f2c4ff,
+          #9b5bd1,
+          #ffd1f0
+        );
+
+      box-shadow:
+        0 0 70px
+        rgba(180, 80, 255, 0.22);
+    }
+
+    .certificate {
+      position: relative;
+
+      width: 100%;
+
+      min-height: 650px;
+
+      padding: 55px 65px;
+
+      color: #24112f;
+
+      background:
+        radial-gradient(
+          circle at 20% 20%,
+          rgba(184, 105, 255, 0.08),
+          transparent 25%
+        ),
+        radial-gradient(
+          circle at 80% 80%,
+          rgba(255, 119, 207, 0.08),
+          transparent 25%
+        ),
+        #fffafc;
+
+      border: 5px double #a66bd0;
+
+      overflow: hidden;
+    }
+
+    .certificate::before {
+      content: "";
+
+      position: absolute;
+      inset: 12px;
+
+      border:
+        1px solid
+        rgba(137, 75, 171, 0.45);
+
+      pointer-events: none;
+    }
+
+    .certificate::after {
+      content: "✦";
+
+      position: absolute;
+
+      left: 50%;
+      top: 50%;
+
+      transform:
+        translate(-50%, -50%);
+
+      font-size: 250px;
+
+      color:
+        rgba(160, 90, 190, 0.035);
+
+      pointer-events: none;
+    }
+
+    .certificate-top {
+      position: relative;
+      z-index: 2;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: space-between;
+
+      gap: 30px;
+
+      margin-bottom: 20px;
+    }
+
+    .university {
+      flex: 1;
+      text-align: center;
+    }
+
+    .university-logo {
+      width: 75px;
+      height: 75px;
+
+      margin: 0 auto 10px;
+
+      display: flex;
+
+      align-items: center;
+      justify-content: center;
+
+      border-radius: 50%;
+
+      border: 3px solid #8d4eb8;
+
+      color: #8d4eb8;
+
+      font-size: 35px;
+
+      font-family: Georgia, serif;
+    }
+
+    .university h3 {
+      font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+      font-size: 25px;
+
+      letter-spacing: 2px;
+
+      color: #54246f;
+
+      text-transform: uppercase;
+    }
+
+    .university p {
+      margin-top: 6px;
+
+      font-size: 12px;
+
+      letter-spacing: 2px;
+
+      color: #76547f;
+
+      text-transform: uppercase;
+    }
+
+    .certificate-photo {
+      position: relative;
+      z-index: 3;
+
+      flex-shrink: 0;
+
+      width: 125px;
+      height: 155px;
+
+      padding: 5px;
+
+      background: white;
+
+      border:
+        2px solid
+        #9b61bd;
+
+      box-shadow:
+        0 4px 15px
+        rgba(70, 30, 90, 0.15);
+    }
+
+    .certificate-photo img {
+      width: 100%;
+      height: 100%;
+
+      object-fit: cover;
+
+      display: block;
+    }
+
+    .certificate-photo-label {
+      position: absolute;
+
+      bottom: -25px;
+      left: 50%;
+
+      transform:
+        translateX(-50%);
+
+      width: 150px;
+
+      font-size: 9px;
+
+      color: #806080;
+
+      text-align: center;
+
+      text-transform: uppercase;
+
+      letter-spacing: 1px;
+    }
+
+    .certificate-content {
+      position: relative;
+      z-index: 2;
+
+      text-align: center;
+
+      margin-top: 45px;
+    }
+
+    .certificate-content .presented {
+      font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+      font-size: 15px;
+
+      color: #75547d;
+
+      letter-spacing: 3px;
+
+      text-transform: uppercase;
+
+      margin-bottom: 18px;
+    }
+
+    .certificate-content h1 {
+      font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+      font-size:
+        clamp(35px, 7vw, 65px);
+
+      color: #54246f;
+
+      margin-bottom: 12px;
+
+      letter-spacing: 1px;
+    }
+
+    .certificate-content .degree {
+      font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+      font-size:
+        clamp(21px, 3vw, 30px);
+
+      color: #8b3ea7;
+
+      font-weight: bold;
+
+      margin-bottom: 28px;
+    }
+
+    .certificate-content .statement {
+      max-width: 720px;
+
+      margin: 0 auto;
+
+      font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+      font-size: 17px;
+
+      line-height: 1.8;
+
+      color: #46314d;
+    }
+
+    .certificate-content .field {
+      display: inline-block;
+
+      margin: 18px auto 25px;
+
+      padding: 10px 30px;
+
+      border-top:
+        1px solid
+        #c294d3;
+
+      border-bottom:
+        1px solid
+        #c294d3;
+
+      font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+      font-size: 25px;
+
+      color: #742c8f;
+
+      font-weight: bold;
+    }
+
+    .certificate-details {
+      display: grid;
+
+      grid-template-columns:
+        repeat(3, 1fr);
+
+      gap: 25px;
+
+      max-width: 800px;
+
+      margin: 35px auto 30px;
+
+      text-align: center;
+    }
+
+    .certificate-detail {
+      border-top:
+        1px solid
+        rgba(130, 70, 155, 0.35);
+
+      padding-top: 12px;
+    }
+
+    .certificate-detail strong {
+      display: block;
+
+      font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+      color: #58266f;
+
+      font-size: 15px;
+
+      margin-bottom: 5px;
+    }
+
+    .certificate-detail span {
+      font-size: 13px;
+
+      color: #6f5a73;
+    }
+
+    /* =========================
+       CERTIFICATE SIGNATURES
+    ========================= */
+
+    .certificate-bottom {
+      position: relative;
+      z-index: 2;
+
+      display: flex;
+
+      justify-content: space-around;
+
+      align-items: flex-end;
+
+      margin-top: 35px;
+
+      gap: 30px;
+    }
+
+    .signature-container {
+      width: 240px;
+
+      text-align: center;
+
+      color: #54335d;
+    }
+
+    .handwritten-signature {
+      font-family:
+        "Brush Script MT",
+        "Segoe Script",
+        cursive;
+
+      font-size: 38px;
+
+      font-style: italic;
+
+      color: #32154a;
+
+      transform:
+        rotate(-5deg);
+
+      margin-bottom: -3px;
+
+      text-shadow:
+        0 0 1px
+        rgba(50, 21, 74, 0.4);
+    }
+
+    .handwritten-signature.pravin {
+      transform:
+        rotate(3deg);
+
+      font-size: 36px;
+    }
+
+    .signature-container .signature-line {
+      width: 220px;
+
+      margin: 0 auto;
+
+      border-top:
+        1px solid
+        #6e4b77;
+
+      padding-top: 8px;
+    }
+
+    .signature-name {
+      font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+      font-size: 13px;
+
+      color: #54335d;
+
+      font-weight: bold;
+    }
+
+    .signature-title {
+      margin-top: 3px;
+
+      font-size: 11px;
+
+      color: #806987;
+
+      font-style: italic;
+    }
+
+    .seal {
+      width: 90px;
+      height: 90px;
+
+      border-radius: 50%;
+
+      border:
+        3px double
+        #a05fbc;
+
+      display: flex;
+
+      align-items: center;
+      justify-content: center;
+
+      text-align: center;
+
+      font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+      font-size: 10px;
+
+      line-height: 1.3;
+
+      color: #8747a2;
+
+      background:
+        rgba(170, 105, 200, 0.05);
+    }
+
+    .certificate-note {
+      position: relative;
+      z-index: 2;
+
+      margin-top: 25px;
+
+      font-size: 11px;
+
+      color: #9a829c;
+
+      font-style: italic;
+    }
+
+    /* =========================
+       COMPLAINTS
+    ========================= */
+
+    .complaints {
+      display: grid;
+
+      grid-template-columns:
+        repeat(2, 1fr);
+
+      gap: 15px;
+
+      width: min(100%, 650px);
+    }
+
+    .complaints button {
+      padding: 20px;
+
+      border-radius: 18px;
+
+      border:
+        1px solid
+        rgba(220, 150, 255, 0.2);
+
+      background:
+        rgba(255, 255, 255, 0.045);
+
+      color: #eadcf0;
+
+      cursor: pointer;
+
+      font-size: 16px;
+
+      transition: 0.3s;
+    }
+
+    .complaints button:hover {
+      transform:
+        translateY(-5px);
+
+      background:
+        rgba(170, 80, 255, 0.12);
+
+      border-color:
+        rgba(220, 150, 255, 0.4);
+    }
+
+    .complaint-answer {
+      width: min(100%, 600px);
+
+      min-height: 80px;
+
+      margin-top: 30px;
+
+      padding: 20px;
+
+      border-radius: 20px;
+
+      background:
+        rgba(160, 70, 230, 0.08);
+
+      color: #decbea;
+
+      line-height: 1.7;
+
+      transition: opacity 0.2s;
+    }
+
+    /* =========================
+       DISTANCE
+    ========================= */
+
+    .distance-box {
+      width: min(100%, 850px);
+
+      padding: 45px 25px;
+
+      border-radius: 30px;
+
+      background:
+        linear-gradient(
+          135deg,
+          rgba(135, 60, 200, 0.12),
+          rgba(255, 90, 190, 0.06)
+        );
+
+      border:
+        1px solid
+        rgba(220, 150, 255, 0.18);
+    }
+
+    .locations {
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      gap: 30px;
+
+      margin: 35px 0;
+    }
+
+    .person {
+      width: 150px;
+    }
+
+
+    .person .photo {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      margin: 0 auto 10px;
+    }
+
+
+
+    .person .emoji {
+      font-size: 55px;
+
+      margin-bottom: 10px;
+    }
+
+    .person h3 {
+      color: #e4b9ff;
+    }
+
+    .person p {
+      color: #a995b1;
+
+      margin-top: 5px;
+
+      font-size: 14px;
+    }
+
+    .connection {
+      flex: 1;
+
+      max-width: 250px;
+
+      position: relative;
+    }
+
+    .line {
+      height: 2px;
+
+      background:
+        linear-gradient(
+          90deg,
+          #b25cff,
+          #ff8edb
+        );
+
+      position: relative;
+    }
+
+    .connection-heart {
+      position: absolute;
+
+      left: 50%;
+      top: 50%;
+
+      transform:
+        translate(-50%, -50%);
+
+      background: #13001f;
+
+      padding: 10px;
+
+      font-size: 22px;
+    }
+
+    .distance-quote {
+      color: #d4c3dc;
+
+      font-size: 18px;
+
+      line-height: 1.8;
+    }
+
+    /* =========================
+       SECRET
+    ========================= */
+
+    .secret-message {
+      max-width: 650px;
+
+      margin-top: 30px;
+
+      opacity: 0;
+
+      transform:
+        translateY(20px);
+
+      pointer-events: none;
+
+      transition: 1s;
+    }
+
+    .secret-message.show {
+      opacity: 1;
+
+      transform:
+        translateY(0);
+
+      pointer-events: auto;
+    }
+
+    .secret-message h2 {
+      font-size:
+        clamp(35px, 6vw, 65px);
+
+      color: #e5b1ff;
+
+      margin-bottom: 25px;
+    }
+
+    .secret-message p {
+      font-size: 20px;
+
+      line-height: 1.9;
+
+      color: #ded1e5;
+    }
+
+    /* =========================
+       FLOATING HEARTS
+    ========================= */
+
+    .floating-heart {
+      position: fixed;
+
+      bottom: -30px;
+
+      color: #d46bff;
+
+      font-size: 18px;
+
+      pointer-events: none;
+
+      animation:
+        floatUp linear forwards;
+
+      z-index: 20;
+    }
+
+    @keyframes floatUp {
+
+      to {
+        transform:
+          translateY(-110vh)
+          rotate(360deg);
+
+        opacity: 0;
+      }
+    }
+
+    /* =========================
+       FOOTER
+    ========================= */
+
+    footer {
+      text-align: center;
+
+      padding: 40px 20px;
+
+      color: #806d89;
+
+      font-size: 14px;
+
+      line-height: 1.8;
+    }
+
+    /* =========================
+       MOBILE
+    ========================= */
+
+    @media (max-width: 700px) {
+
+      section {
+        padding: 70px 18px;
+      }
+
+      .hero p {
+        font-size: 16px;
+      }
+
+      .letter {
+        padding: 25px;
+        font-size: 16px;
+      }
+
+      .certificate {
+        min-height: auto;
+        padding: 35px 20px;
+      }
+
+      .certificate-top {
+        flex-direction: column;
+        gap: 25px;
+      }
+
+      .certificate-photo {
+        order: -1;
+
+        width: 110px;
+        height: 140px;
+      }
+
+      .certificate-content {
+        margin-top: 25px;
+      }
+
+      .certificate-content .statement {
+        font-size: 15px;
+      }
+
+      .certificate-details {
+        grid-template-columns: 1fr;
+
+        gap: 15px;
+
+        margin-top: 25px;
+      }
+
+      .certificate-bottom {
+        flex-direction: column;
+
+        align-items: center;
+
+        margin-top: 30px;
+      }
+
+      .signature-container {
+        width: 220px;
+      }
+
+      .signature-container .signature-line {
+        width: 200px;
+      }
+
+      .reasons-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .reason {
+        min-height: 150px;
+      }
+
+      .locations {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .connection {
+        width: 120px;
+        height: 80px;
+      }
+
+      .line {
+        width: 2px;
+        height: 70px;
+
+        margin: auto;
+
+        background:
+          linear-gradient(
+            180deg,
+            #b25cff,
+            #ff8edb
+          );
+      }
+
+      .connection-heart {
+        top: 50%;
+      }
+
+      .complaints {
+        grid-template-columns: 1fr;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- =========================
+       STARS
+  ========================= -->
+
+  <div class="stars" id="stars"></div>
+
+
+  <!-- =========================
+       HERO
+  ========================= -->
+
+  <section class="hero">
+
+    <div class="small-text">
+      Rohan made this. Somehow.
+    </div>
+
+    <h1 class="glow">
+      Khushiiiii
+      <span class="heart">♥</span>
+    </h1>
+
+    <p>
+      So you're probably wondering why there's an entire website
+      with your name on it.
+
+      <br><br>
+
+      Honestly... I had no idea what else to do.
+
+      <br>
+
+      So here we are. 😭
+    </p>
+
+    <button
+      class="btn"
+      onclick="scrollToLetter()"
+    >
+      Okay fine, open it 💜
+    </button>
+
+  </section>
+
+
+  <!-- =========================
+       LOVE LETTER
+  ========================= -->
+
+  <section id="letter">
+
+    <div class="small-text">
+      Don't make fun of me
+    </div>
+
+    <h2 class="section-title">
+      Okay, listen...
+    </h2>
+
+    <p class="section-subtitle">
+      I actually tried to write this normally.
+      I failed. So I'm putting it on a website instead.
+    </p>
+
+    <div class="letter">
+
+      <p>
+        Khushiiiii,
+      </p>
+
+      <br>
+
+      <p>
+        It's honestly funny how we met.
+        An arranged marriage setup through Pravin uncle
+        was definitely not how I expected things to go. 😂
+      </p>
+
+      <br>
+
+      <p>
+        And then somehow I ended up talking to you...
+        and now I'm here making you a whole website.
+        So I guess things went pretty well.
+      </p>
+
+      <br>
+
+      <p>
+        You're probably one of the most talkative people I've met.
+        Actually, scratch that. You definitely are.
+      </p>
+
+      <br>
+
+      <p>
+        But the annoying part is...
+        I actually like listening to you talk.
+      </p>
+
+      <br>
+
+      <p>
+        I also really like how much you care.
+        You notice little things, you check in,
+        and you somehow manage to make me feel like
+        I'm actually important to you.
+      </p>
+
+      <br>
+
+      <p>
+        And yes, before you ask —
+        I think you're very beautiful too.
+        Happy now? 😌
+      </p>
+
+      <br>
+
+      <p>
+        I know we're far away from each other right now.
+        I wish we weren't, obviously.
+        But I'm really glad it's you on the other side
+        of that distance.
+      </p>
+
+      <br>
+
+      <p>
+        That's all I'm going to say before this gets
+        way too cheesy.
+      </p>
+
+      <div class="signature">
+        — Rohan 💜
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================
+       KHUSHIIIII METER
+  ========================= -->
+
+  <section>
+
+    <div class="small-text">
+      Completely scientific research
+    </div>
+
+    <h2 class="section-title">
+      The Khushiiiii Meter™
+    </h2>
+
+    <p class="section-subtitle">
+      We ran some extremely serious tests.
+      The results are concerning.
+    </p>
+
+    <div class="meter-box">
+
+      <div
+        class="meter-emoji"
+        id="meterEmoji"
+      >
+        🗣️
+      </div>
+
+      <h2 id="meterTitle">
+        Talkativeness: suspiciously high
+      </h2>
+
+      <div class="meter">
+
+        <div
+          class="meter-fill"
+          id="meterFill"
+        ></div>
+
+      </div>
+
+      <p id="meterText">
+        Current level: 87%
+      </p>
+
+      <button
+        class="btn"
+        onclick="increaseTalking()"
+      >
+        Let Khushiiiii talk 🗣️
+      </button>
+
+      <p
+        class="meter-result"
+        id="meterResult"
+      ></p>
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================
+       PHD CERTIFICATE
+  ========================= -->
+
+  <section class="phd-section">
+
+    <div class="small-text">
+      After years of extensive research
+    </div>
+
+    <h2 class="section-title">
+      The Academic Achievement Nobody Asked For 🎓
+    </h2>
+
+    <p class="section-subtitle">
+      After conducting absolutely rigorous research,
+      we are proud to present Khushiiiii with her most
+      prestigious achievement yet.
+    </p>
+
+    <div class="certificate-wrapper">
+
+      <div class="certificate">
+
+        <!-- CERTIFICATE HEADER -->
+
+        <div class="certificate-top">
+
+          <div class="university">
+
+            <div class="university-logo">
+              ✦
+            </div>
+
+            <h3>
+              University of Khushiiiii
+            </h3>
+
+            <p>
+              Faculty of Advanced & Unnecessary Sciences
+            </p>
+
+          </div>
+
+
+          <!-- PHOTO -->
+
+          <div class="certificate-photo">
+
+            <img
+              src="khushi.jpeg"
+              alt="Khushi Chaudhary"
+            />
+
+            <div class="certificate-photo-label">
+              Official Scholar Photograph
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- CERTIFICATE CONTENT -->
+
+        <div class="certificate-content">
+
+          <div class="presented">
+            This certificate is proudly presented to
+          </div>
+
+          <h1>
+            Khushi Chaudhary
+          </h1>
+
+          <div class="degree">
+            Doctor of Philosophy (Ph.D.)
+          </div>
+
+          <p class="statement">
+            In recognition of exceptional dedication,
+            extraordinary enthusiasm, extensive fieldwork,
+            and outstanding contribution to the scientific
+            understanding of the animal kingdom.
+          </p>
+
+          <div class="field">
+            ZOOLOGY
+          </div>
+
+          <p class="statement">
+            Having successfully completed the required
+            research, examinations, observations,
+            discussions, and an unnecessarily large number
+            of conversations, the University hereby confers
+            upon <strong>Khushi Chaudhary</strong> the
+            honorary degree of
+            <strong>Doctor of Philosophy in Zoology.</strong>
+          </p>
+
+
+          <!-- DETAILS -->
+
+          <div class="certificate-details">
+
+            <div class="certificate-detail">
+
+              <strong>
+                Dissertation
+              </strong>
+
+              <span>
+                Advanced Behavioural Studies
+                of Highly Talkative Humans
+              </span>
+
+            </div>
+
+
+            <div class="certificate-detail">
+
+              <strong>
+                Specialization
+              </strong>
+
+              <span>
+                Zoology & Wildlife Communication
+              </span>
+
+            </div>
+
+
+            <div class="certificate-detail">
+
+              <strong>
+                Academic Standing
+              </strong>
+
+              <span>
+                Absolutely Unstoppable
+              </span>
+
+            </div>
+
+          </div>
+
+
+          <!-- SIGNATURES -->
+
+          <div class="certificate-bottom">
+
+            <div class="signature-container">
+
+              <div class="handwritten-signature">
+                Rohan
+              </div>
+
+              <div class="signature-line"></div>
+
+              <div class="signature-name">
+                Rohan
+              </div>
+
+              <div class="signature-title">
+                Head of Admissions & Everything
+              </div>
+
+            </div>
+
+
+            <div class="seal">
+
+              UNIVERSITY<br>
+              OF<br>
+              KHUSHIIIII<br>
+              ✦ 2026 ✦
+
+            </div>
+
+
+            <div class="signature-container">
+
+              <div class="handwritten-signature pravin">
+                Pravin
+              </div>
+
+              <div class="signature-line"></div>
+
+              <div class="signature-name">
+                Pravin Uncle
+              </div>
+
+              <div class="signature-title">
+                Distinguished Matchmaking Advisor
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <div class="certificate-note">
+            Honorary novelty certificate — awarded with love,
+            absolutely no academic credit, and an unreasonable
+            amount of affection. 💜
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================
+       COMPLAINTS
+  ========================= -->
+
+  <section>
+
+    <div class="small-text">
+      I have some complaints
+    </div>
+
+    <h2 class="section-title">
+      Things you need to work on 😤
+    </h2>
+
+    <p class="section-subtitle">
+      I have identified several serious problems.
+      Unfortunately, I don't actually want you to fix them. 😏
+    </p>
+
+    <div class="complaints">
+
+      <button onclick="showComplaint(0)">
+        You're too talkative
+      </button>
+
+      <button onclick="showComplaint(1)">
+        You're too caring
+      </button>
+
+      <button onclick="showComplaint(2)">
+        You're too pretty
+      </button>
+
+      <button onclick="showComplaint(3)">
+        You make me miss you
+      </button>
+
+    </div>
+
+    <div
+      class="complaint-answer"
+      id="complaintAnswer"
+    >
+      Pick a complaint.
+      I'm very serious about this. 😤
+    </div>
+
+  </section>
+
+
+  <!-- =========================
+      KHUSHIIIII'S DAILY CRIMES
+  ========================= -->
+
+  <section>
+
+    <div class="small-text">
+      Additional evidence has been discovered
+    </div>
+
+    <h2 class="section-title">
+      The Khushiiiii Investigation 🕵️‍♂️
+    </h2>
+
+    <p class="section-subtitle">
+      After an extensive investigation, we have uncovered
+      some highly suspicious daily activities.
+    </p>
+
+    <div class="letter" style="max-width: 750px;">
+
+      <h3 style="color:#e3b5ff; margin-bottom:20px;">
+        Exhibit A: The 2-Hour Workday ⏰
+      </h3>
+
+      <p>
+        Khushiiiii apparently goes to work for approximately
+        <strong>two whole hours</strong> and then returns home
+        like she just completed a 14-hour shift at a construction site. 😭
+      </p>
+
+      <br>
+
+      <h3 style="color:#e3b5ff; margin-bottom:20px;">
+        Exhibit B: The House Chore Situation 🧹
+      </h3>
+
+      <p>
+        Meanwhile, Mom is apparently running an entire household
+        while Khushiiiii is mysteriously unavailable whenever
+        there's a chore to be done.
+      </p>
+
+      <br>
+
+      <h3 style="color:#e3b5ff; margin-bottom:20px;">
+        Exhibit C: The Food Department 🍕
+      </h3>
+
+      <p>
+        And then there is the eating situation.
+        The amount of food consumed by this woman has caused
+        multiple departments to become concerned.
+      </p>
+
+      <br>
+
+      <p class="pink" style="font-size:20px;">
+        Official scientific conclusion:
+      </p>
+
+      <br>
+
+      <p>
+        She works for 2 hours, avoids chores, eats like she's
+        preparing for hibernation, talks approximately 47 hours
+        per day, and somehow still manages to be adorable.
+      </p>
+
+      <br>
+
+      <p class="purple" style="font-size:20px;">
+        Unfortunately, we have decided to keep her anyway. 💜
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================
+       DISTANCE
+  ========================= -->
+
+  <section>
+
+    <div class="small-text">
+      The one annoying thing
+    </div>
+
+    <h2 class="section-title">
+      I wish you were closer 🌙
+    </h2>
+
+    <div class="distance-box">
+
+      <div class="locations">
+
+        <div class="person">
+
+          <img class="photo" src="rohan.jpeg" alt="Rohan">
+
+          <h3>
+            Rohan
+          </h3>
+
+          <p>
+            Missing Khushiiiii
+          </p>
+
+        </div>
+
+
+        <div class="connection">
+
+          <div class="line"></div>
+
+          <div class="connection-heart">
+            💜
+          </div>
+
+        </div>
+
+
+        <div class="person">
+
+          <img class="photo" src="khushi.jpeg" alt="Khushiiiii">
+
+          <h3>
+            Khushiiiii
+          </h3>
+
+          <p>
+            Probably talking
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <p class="distance-quote">
+
+        Being far away is pretty annoying.
+
+        <br>
+
+        But I guess it makes me appreciate
+        every conversation with you a little more.
+
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================
+       SECRET
+  ========================= -->
+
+  <section class="secret-section">
+
+    <div class="small-text">
+      Okay, last thing
+    </div>
+
+    <h2 class="section-title">
+      One more button...
+    </h2>
+
+    <button
+      class="btn"
+      onclick="revealSecret()"
+    >
+      Don't click this 👀
+    </button>
+
+
+    <div
+      class="secret-message"
+      id="secret"
+    >
+
+      <h2>
+        You clicked it anyway. 😭
+      </h2>
+
+      <p>
+        I was going to write something
+        really dramatic here...
+      </p>
+
+      <br>
+
+      <p>
+        But I'll keep it simple.
+      </p>
+
+      <br>
+
+      <p class="pink">
+        I really, really like you, Khushiiiii.
+      </p>
+
+      <br>
+
+      <p>
+        And even though you're far away,
+        you're still one of the people
+        I look forward to talking to the most.
+      </p>
+
+      <br>
+
+      <p>
+        So yeah...
+
+        I guess Pravin uncle did
+        something right. 😂
+      </p>
+
+      <br>
+
+      <p class="purple">
+        — Rohan 💜
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================
+       FOOTER
+  ========================= -->
+
+  <footer>
+
+    Made by Rohan
+
+    <br>
+
+    for the girl who talks too much
+    but somehow gets away with it. 💜
+
+  </footer>
+
+
+  <!-- =========================
+       JAVASCRIPT
+  ========================= -->
+
+  <script>
+
+    /* =========================
+       CREATE STARS
+    ========================= */
+
+    const starsContainer =
+      document.getElementById("stars");
+
+    for (let i = 0; i < 140; i++) {
+
+      const star =
+        document.createElement("div");
+
+      star.classList.add("star");
+
+      star.style.left =
+        Math.random() * 100 + "%";
+
+      star.style.top =
+        Math.random() * 100 + "%";
+
+      const size =
+        Math.random() * 2 + 1;
+
+      star.style.width =
+        size + "px";
+
+      star.style.height =
+        size + "px";
+
+      star.style.animationDelay =
+        Math.random() * 4 + "s";
+
+      starsContainer.appendChild(star);
+    }
+
+
+    /* =========================
+       SCROLL TO LETTER
+    ========================= */
+
+    function scrollToLetter() {
+
+      document
+        .getElementById("letter")
+        .scrollIntoView({
+          behavior: "smooth"
+        });
+
+      createHearts(8);
+    }
+
+
+    /* =========================
+       KHUSHIIIII METER
+    ========================= */
+
+    let talking = 87;
+
+    function increaseTalking() {
+
+      talking +=
+        Math.floor(
+          Math.random() * 8
+        ) + 3;
+
+
+      const fill =
+        document.getElementById(
+          "meterFill"
+        );
+
+      const text =
+        document.getElementById(
+          "meterText"
+        );
+
+      const title =
+        document.getElementById(
+          "meterTitle"
+        );
+
+      const emoji =
+        document.getElementById(
+          "meterEmoji"
+        );
+
+      const result =
+        document.getElementById(
+          "meterResult"
+        );
+
+
+      if (talking < 100) {
+
+        fill.style.width =
+          talking + "%";
+
+        text.innerText =
+          "Current level: " +
+          talking +
+          "%";
+
+      } else {
+
+        talking = 100;
+
+        fill.style.width =
+          "100%";
+
+        text.innerText =
+          "Current level: 100%";
+
+        title.innerText =
+          "WE HAVE LOST CONTROL";
+
+        emoji.innerText =
+          "🗣️🔥";
+
+        result.innerText =
+          "Khushiiiii has entered unlimited talking mode. Rohan has accepted his fate. 😭";
+
+        createHearts(15);
+      }
+    }
+
+
+    /* =========================
+       COMPLAINTS
+    ========================= */
+
+    const complaints = [
+
+      "You're too talkative 😤 — but honestly, I wouldn't mind being alone with you while you whisper all that nonsense in my ear. 😏💜",
+
+      "You're too caring. Keep looking at me like that and I'm going to forget how to behave. 👀❤️",
+
+      "You're too pretty. It's actually becoming a problem because I'm supposed to be paying attention to something else. 😭😏",
+
+      "You make me miss you way too much. If you were here right now, I probably wouldn't let you go anywhere anytime soon. 👀💜"
+
+    ];
+
+
+    function showComplaint(index) {
+
+      const answer =
+        document.getElementById(
+          "complaintAnswer"
+        );
+
+      answer.style.opacity = "0";
+
+
+      setTimeout(() => {
+
+        answer.innerText =
+          complaints[index];
+
+        answer.style.opacity =
+          "1";
+
+      }, 200);
+
+
+      createHearts(5);
+    }
+
+
+    /* =========================
+       SECRET MESSAGE
+    ========================= */
+
+    function revealSecret() {
+
+      const secret =
+        document.getElementById(
+          "secret"
+        );
+
+      secret.classList.add("show");
+
+      createHearts(20);
+
+
+      setTimeout(() => {
+
+        secret.scrollIntoView({
+          behavior: "smooth",
+          block: "center"
+        });
+
+      }, 300);
+    }
+
+
+    /* =========================
+       FLOATING HEARTS
+    ========================= */
+
+    function createHearts(
+      amount = 1
+    ) {
+
+      for (
+        let i = 0;
+        i < amount;
+        i++
+      ) {
+
+        const heart =
+          document.createElement(
+            "div"
+          );
+
+        heart.classList.add(
+          "floating-heart"
+        );
+
+        heart.innerHTML =
+          Math.random() > 0.5
+            ? "💜"
+            : "♡";
+
+
+        heart.style.left =
+          Math.random() * 100 +
+          "vw";
+
+
+        heart.style.animationDuration =
+          4 +
+          Math.random() * 4 +
+          "s";
+
+
+        heart.style.fontSize =
+          12 +
+          Math.random() * 20 +
+          "px";
+
+
+        document.body.appendChild(
+          heart
+        );
+
+
+        setTimeout(() => {
+
+          heart.remove();
+
+        }, 8000);
+      }
+    }
+
+
+    /* =========================
+       RANDOM HEARTS
+    ========================= */
+
+    setInterval(() => {
+
+      if (
+        Math.random() > 0.65
+      ) {
+
+        createHearts(1);
+
+      }
+
+    }, 2500);
+
+  </script>
+
+</body>
+</html>
