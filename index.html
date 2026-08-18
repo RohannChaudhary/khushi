@@ -25,10 +25,6 @@
       overflow-x: hidden;
     }
 
-    /* =========================
-       BACKGROUND
-    ========================= */
-
     body::before {
       content: "";
       position: fixed;
@@ -49,6 +45,10 @@
 
       z-index: -2;
     }
+
+    /* =========================
+       STARS
+    ========================= */
 
     .stars {
       position: fixed;
@@ -84,12 +84,189 @@
     }
 
     /* =========================
+       HEADER
+    ========================= */
+
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+
+      height: 72px;
+
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      padding: 0 35px;
+
+      background: rgba(9, 0, 20, 0.72);
+
+      border-bottom:
+        1px solid
+        rgba(220, 150, 255, 0.12);
+
+      backdrop-filter: blur(18px);
+
+      z-index: 1000;
+
+      transition: 0.3s;
+    }
+
+    .site-header.scrolled {
+      background:
+        rgba(9, 0, 20, 0.92);
+
+      box-shadow:
+        0 5px 30px
+        rgba(100, 30, 160, 0.15);
+    }
+
+    .logo {
+      color: white;
+      text-decoration: none;
+
+      font-size: 21px;
+      font-weight: 700;
+
+      letter-spacing: 1px;
+
+      text-shadow:
+        0 0 15px
+        rgba(220, 130, 255, 0.6);
+    }
+
+    .logo span {
+      color: #ff91dc;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .nav a {
+      position: relative;
+
+      color: #cdbbd5;
+
+      text-decoration: none;
+
+      font-size: 13px;
+
+      padding: 9px 12px;
+
+      border-radius: 20px;
+
+      transition: 0.3s;
+    }
+
+    .nav a:hover,
+    .nav a.active {
+      color: white;
+
+      background:
+        rgba(180, 80, 255, 0.12);
+    }
+
+    .nav a.active::after {
+      content: "";
+
+      position: absolute;
+
+      bottom: 3px;
+      left: 50%;
+
+      width: 5px;
+      height: 5px;
+
+      border-radius: 50%;
+
+      background: #ff91dc;
+
+      transform: translateX(-50%);
+
+      box-shadow:
+        0 0 10px
+        #ff91dc;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .music-btn,
+    .menu-btn {
+      border: 1px solid
+        rgba(220, 150, 255, 0.2);
+
+      background:
+        rgba(255, 255, 255, 0.05);
+
+      color: #eadcf0;
+
+      width: 40px;
+      height: 40px;
+
+      border-radius: 50%;
+
+      cursor: pointer;
+
+      transition: 0.3s;
+    }
+
+    .music-btn:hover,
+    .menu-btn:hover {
+      background:
+        rgba(180, 80, 255, 0.15);
+
+      transform: scale(1.05);
+    }
+
+    .menu-btn {
+      display: none;
+      font-size: 20px;
+    }
+
+    /* =========================
+       PROGRESS BAR
+    ========================= */
+
+    .progress-bar {
+      position: fixed;
+
+      top: 72px;
+      left: 0;
+
+      height: 2px;
+
+      width: 0%;
+
+      background:
+        linear-gradient(
+          90deg,
+          #9c4dff,
+          #ff72d0
+        );
+
+      box-shadow:
+        0 0 12px
+        rgba(220, 100, 255, 0.8);
+
+      z-index: 999;
+    }
+
+    /* =========================
        GENERAL
     ========================= */
 
     section {
       min-height: 100vh;
-      padding: 90px 20px;
+      padding: 120px 20px 90px;
 
       display: flex;
       flex-direction: column;
@@ -97,6 +274,8 @@
       justify-content: center;
 
       text-align: center;
+
+      scroll-margin-top: 70px;
     }
 
     .small-text {
@@ -119,6 +298,23 @@
       text-shadow:
         0 0 10px rgba(205, 120, 255, 0.7),
         0 0 30px rgba(205, 120, 255, 0.4);
+    }
+
+    .section-title {
+      font-size:
+        clamp(35px, 6vw, 60px);
+
+      margin-bottom: 15px;
+    }
+
+    .section-subtitle {
+      color: #bba9c5;
+
+      margin-bottom: 45px;
+
+      max-width: 600px;
+
+      line-height: 1.7;
     }
 
     /* =========================
@@ -175,6 +371,47 @@
       color: #d8c7e2;
       font-size: 18px;
       line-height: 1.8;
+    }
+
+    .hero-warning {
+      margin-top: 25px;
+
+      color: #806d89;
+
+      font-size: 12px;
+
+      letter-spacing: 1px;
+    }
+
+    .scroll-hint {
+      position: absolute;
+
+      bottom: 30px;
+      left: 50%;
+
+      transform: translateX(-50%);
+
+      color: #927b9d;
+
+      font-size: 12px;
+
+      letter-spacing: 2px;
+
+      animation: scrollBounce 2s infinite;
+    }
+
+    @keyframes scrollBounce {
+
+      0%,
+      100% {
+        transform:
+          translate(-50%, 0);
+      }
+
+      50% {
+        transform:
+          translate(-50%, 8px);
+      }
     }
 
     .heart {
@@ -248,27 +485,6 @@
     }
 
     /* =========================
-       TITLES
-    ========================= */
-
-    .section-title {
-      font-size:
-        clamp(35px, 6vw, 60px);
-
-      margin-bottom: 15px;
-    }
-
-    .section-subtitle {
-      color: #bba9c5;
-
-      margin-bottom: 45px;
-
-      max-width: 600px;
-
-      line-height: 1.7;
-    }
-
-    /* =========================
        LOVE LETTER
     ========================= */
 
@@ -314,7 +530,7 @@
     }
 
     /* =========================
-       PLAYFUL METER
+       METER
     ========================= */
 
     .meter-box {
@@ -396,7 +612,8 @@
     }
 
     /* =========================
-       PHD CERTIFICATE
+       CERTIFICATE
+       UNCHANGED
     ========================= */
 
     .phd-section {
@@ -754,10 +971,6 @@
       color: #6f5a73;
     }
 
-    /* =========================
-       CERTIFICATE SIGNATURES
-    ========================= */
-
     .certificate-bottom {
       position: relative;
       z-index: 2;
@@ -891,54 +1104,106 @@
     }
 
     /* =========================
-       COMPLAINTS
+       INVESTIGATION
     ========================= */
 
-    .complaints {
+    .case-grid {
       display: grid;
 
       grid-template-columns:
         repeat(2, 1fr);
 
-      gap: 15px;
+      gap: 18px;
 
-      width: min(100%, 650px);
+      width: min(100%, 750px);
     }
 
-    .complaints button {
-      padding: 20px;
+    .case-card {
+      position: relative;
 
-      border-radius: 18px;
+      padding: 28px;
+
+      text-align: left;
+
+      border-radius: 22px;
 
       border:
         1px solid
-        rgba(220, 150, 255, 0.2);
+        rgba(220, 150, 255, 0.18);
 
       background:
         rgba(255, 255, 255, 0.045);
 
-      color: #eadcf0;
+      transition: 0.35s;
 
       cursor: pointer;
 
-      font-size: 16px;
-
-      transition: 0.3s;
+      overflow: hidden;
     }
 
-    .complaints button:hover {
-      transform:
-        translateY(-5px);
+    .case-card::before {
+      content: "";
+
+      position: absolute;
+
+      top: 0;
+      left: 0;
+
+      width: 4px;
+      height: 100%;
 
       background:
-        rgba(170, 80, 255, 0.12);
+        linear-gradient(
+          180deg,
+          #9c4dff,
+          #ff72d0
+        );
+    }
+
+    .case-card:hover {
+      transform: translateY(-6px);
+
+      background:
+        rgba(180, 80, 255, 0.09);
 
       border-color:
         rgba(220, 150, 255, 0.4);
+
+      box-shadow:
+        0 15px 45px
+        rgba(100, 30, 160, 0.15);
+    }
+
+    .case-number {
+      color: #a56ad0;
+
+      font-size: 11px;
+
+      letter-spacing: 2px;
+
+      text-transform: uppercase;
+
+      margin-bottom: 10px;
+    }
+
+    .case-card h3 {
+      color: #e3b5ff;
+
+      margin-bottom: 10px;
+
+      font-size: 20px;
+    }
+
+    .case-card p {
+      color: #bcaac5;
+
+      line-height: 1.7;
+
+      font-size: 14px;
     }
 
     .complaint-answer {
-      width: min(100%, 600px);
+      width: min(100%, 650px);
 
       min-height: 80px;
 
@@ -959,7 +1224,163 @@
     }
 
     /* =========================
-       DISTANCE
+       DAILY CRIMES
+    ========================= */
+
+    .investigation-file {
+      max-width: 750px;
+
+      padding: 40px;
+
+      border-radius: 25px;
+
+      background:
+        rgba(255, 255, 255, 0.045);
+
+      border:
+        1px solid
+        rgba(220, 150, 255, 0.2);
+
+      text-align: left;
+
+      line-height: 1.8;
+
+      color: #eadff0;
+
+      box-shadow:
+        0 0 50px
+        rgba(130, 50, 200, 0.12);
+    }
+
+    .investigation-file h3 {
+      color: #e3b5ff;
+
+      margin-bottom: 20px;
+    }
+
+    .investigation-file .exhibit {
+      padding: 22px 0;
+
+      border-bottom:
+        1px solid
+        rgba(220, 150, 255, 0.1);
+    }
+
+    .investigation-file .exhibit:last-child {
+      border-bottom: none;
+    }
+
+    /* =========================
+       PHOTO ARCHIVE
+    ========================= */
+
+    .photo-grid {
+      width: min(100%, 850px);
+
+      display: grid;
+
+      grid-template-columns:
+        repeat(3, 1fr);
+
+      gap: 18px;
+    }
+
+    .photo-card {
+      min-height: 300px;
+
+      border-radius: 24px;
+
+      overflow: hidden;
+
+      position: relative;
+
+      background:
+        rgba(255,255,255,0.05);
+
+      border:
+        1px solid
+        rgba(220,150,255,0.18);
+
+      transition: 0.35s;
+    }
+
+    .photo-card:hover {
+      transform:
+        translateY(-8px)
+        rotate(-1deg);
+
+      box-shadow:
+        0 20px 50px
+        rgba(130,50,200,0.2);
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 100%;
+
+      min-height: 300px;
+
+      object-fit: cover;
+
+      display: block;
+
+      transition: 0.5s;
+    }
+
+    .photo-card:hover img {
+      transform: scale(1.05);
+    }
+
+    .photo-placeholder {
+      min-height: 300px;
+
+      display: flex;
+
+      align-items: center;
+      justify-content: center;
+
+      flex-direction: column;
+
+      gap: 12px;
+
+      color: #a995b1;
+
+      background:
+        linear-gradient(
+          135deg,
+          rgba(156,77,255,0.15),
+          rgba(255,114,208,0.08)
+        );
+    }
+
+    .photo-placeholder span {
+      font-size: 45px;
+    }
+
+    .photo-caption {
+      position: absolute;
+
+      bottom: 0;
+      left: 0;
+      right: 0;
+
+      padding: 25px 15px 15px;
+
+      background:
+        linear-gradient(
+          transparent,
+          rgba(8,0,15,0.9)
+        );
+
+      color: white;
+
+      text-align: left;
+
+      font-size: 13px;
+    }
+
+    /* =========================
+       US / DISTANCE
     ========================= */
 
     .distance-box {
@@ -997,7 +1418,6 @@
       width: 150px;
     }
 
-
     .person .photo {
       width: 70px;
       height: 70px;
@@ -1005,14 +1425,10 @@
       object-fit: cover;
       display: block;
       margin: 0 auto 10px;
-    }
 
-
-
-    .person .emoji {
-      font-size: 55px;
-
-      margin-bottom: 10px;
+      border:
+        2px solid
+        rgba(220, 150, 255, 0.4);
     }
 
     .person h3 {
@@ -1073,8 +1489,98 @@
     }
 
     /* =========================
+       TIMELINE
+    ========================= */
+
+    .timeline {
+      width: min(100%, 750px);
+
+      position: relative;
+
+      text-align: left;
+    }
+
+    .timeline::before {
+      content: "";
+
+      position: absolute;
+
+      left: 18px;
+
+      top: 0;
+      bottom: 0;
+
+      width: 2px;
+
+      background:
+        linear-gradient(
+          #9c4dff,
+          #ff72d0
+        );
+    }
+
+    .timeline-item {
+      position: relative;
+
+      padding-left: 60px;
+
+      margin-bottom: 35px;
+    }
+
+    .timeline-dot {
+      position: absolute;
+
+      left: 9px;
+      top: 5px;
+
+      width: 20px;
+      height: 20px;
+
+      border-radius: 50%;
+
+      background:
+        #160021;
+
+      border:
+        2px solid
+        #c06aff;
+
+      box-shadow:
+        0 0 15px
+        rgba(200,90,255,0.7);
+    }
+
+    .timeline-date {
+      color: #a86bd0;
+
+      font-size: 12px;
+
+      letter-spacing: 2px;
+
+      text-transform: uppercase;
+
+      margin-bottom: 7px;
+    }
+
+    .timeline-item h3 {
+      color: #e4b9ff;
+
+      margin-bottom: 8px;
+    }
+
+    .timeline-item p {
+      color: #bcaac5;
+
+      line-height: 1.7;
+    }
+
+    /* =========================
        SECRET
     ========================= */
+
+    .secret-section {
+      min-height: 110vh;
+    }
 
     .secret-message {
       max-width: 650px;
@@ -1118,6 +1624,80 @@
     }
 
     /* =========================
+       EASTER EGG
+    ========================= */
+
+    .egg-message {
+      position: fixed;
+
+      inset: 0;
+
+      z-index: 2000;
+
+      display: flex;
+
+      align-items: center;
+      justify-content: center;
+
+      padding: 25px;
+
+      background:
+        rgba(5,0,12,0.9);
+
+      backdrop-filter: blur(15px);
+
+      opacity: 0;
+
+      pointer-events: none;
+
+      transition: 0.5s;
+    }
+
+    .egg-message.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .egg-card {
+      max-width: 550px;
+
+      padding: 50px 35px;
+
+      border-radius: 30px;
+
+      background:
+        linear-gradient(
+          135deg,
+          rgba(156,77,255,0.15),
+          rgba(255,114,208,0.08)
+        );
+
+      border:
+        1px solid
+        rgba(220,150,255,0.25);
+
+      box-shadow:
+        0 0 80px
+        rgba(160,60,240,0.25);
+    }
+
+    .egg-card h2 {
+      font-size: 40px;
+
+      color: #e5b1ff;
+
+      margin-bottom: 20px;
+    }
+
+    .egg-card p {
+      color: #d8c7e2;
+
+      line-height: 1.8;
+
+      margin-bottom: 25px;
+    }
+
+    /* =========================
        FLOATING HEARTS
     ========================= */
 
@@ -1156,23 +1736,92 @@
     footer {
       text-align: center;
 
-      padding: 40px 20px;
+      padding: 50px 20px;
 
       color: #806d89;
 
       font-size: 14px;
 
       line-height: 1.8;
+
+      border-top:
+        1px solid
+        rgba(220,150,255,0.08);
     }
 
     /* =========================
        MOBILE
     ========================= */
 
+    @media (max-width: 850px) {
+
+      .nav {
+        position: absolute;
+
+        top: 72px;
+        left: 15px;
+        right: 15px;
+
+        display: none;
+
+        flex-direction: column;
+
+        padding: 15px;
+
+        border-radius: 20px;
+
+        background:
+          rgba(15,0,28,0.96);
+
+        border:
+          1px solid
+          rgba(220,150,255,0.18);
+
+        backdrop-filter: blur(20px);
+
+        box-shadow:
+          0 20px 50px
+          rgba(0,0,0,0.4);
+      }
+
+      .nav.open {
+        display: flex;
+      }
+
+      .nav a {
+        width: 100%;
+
+        text-align: center;
+
+        padding: 13px;
+      }
+
+      .menu-btn {
+        display: block;
+      }
+
+      .site-header {
+        padding: 0 18px;
+      }
+
+      .progress-bar {
+        top: 72px;
+      }
+
+      .case-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .photo-grid {
+        grid-template-columns: 1fr;
+      }
+
+    }
+
     @media (max-width: 700px) {
 
       section {
-        padding: 70px 18px;
+        padding: 100px 18px 70px;
       }
 
       .hero p {
@@ -1233,14 +1882,6 @@
         width: 200px;
       }
 
-      .reasons-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .reason {
-        min-height: 150px;
-      }
-
       .locations {
         flex-direction: column;
         gap: 15px;
@@ -1269,8 +1910,20 @@
         top: 50%;
       }
 
-      .complaints {
-        grid-template-columns: 1fr;
+      .investigation-file {
+        padding: 25px;
+      }
+
+      .timeline-item {
+        padding-left: 50px;
+      }
+
+      .timeline::before {
+        left: 13px;
+      }
+
+      .timeline-dot {
+        left: 4px;
       }
 
     }
@@ -1281,17 +1934,92 @@
 <body>
 
   <!-- =========================
-       STARS
+       BACKGROUND MUSIC
+  ========================= -->
+
+  <audio
+    id="bgMusic"
+    src="by-my-side.mp3"
+    loop
+    preload="auto">
+  </audio>
+
+
+  <!-- =========================
+       BACKGROUND
   ========================= -->
 
   <div class="stars" id="stars"></div>
 
 
   <!-- =========================
-       HERO
+       HEADER
   ========================= -->
 
-  <section class="hero">
+  <header class="site-header" id="siteHeader">
+
+    <a href="#home" class="logo">
+      Khushiiiii <span>♥</span>
+    </a>
+
+    <nav class="nav" id="nav">
+
+      <a href="#home" class="active">Home</a>
+
+      <a href="#letter">Letter</a>
+
+      <a href="#university">University</a>
+
+      <a href="#investigation">Investigation</a>
+
+      <a href="#us">Us</a>
+
+      <a href="#timeline">Our Story</a>
+
+      <a href="#archive">Archive</a>
+
+      <a href="#secret">Secret</a>
+
+    </nav>
+
+    <div class="header-controls">
+
+      <button
+        class="music-btn"
+        onclick="toggleMusic()"
+        id="musicBtn"
+        title="Play Music"
+        aria-label="Play or pause music"
+      >
+        ♫
+      </button>
+
+      <button
+        class="menu-btn"
+        onclick="toggleMenu()"
+        id="menuBtn"
+      >
+        ☰
+      </button>
+
+    </div>
+
+  </header>
+
+  <div
+    class="progress-bar"
+    id="progressBar"
+  ></div>
+
+
+  <!-- =========================
+       HOME
+  ========================= -->
+
+  <section
+    class="hero"
+    id="home"
+  >
 
     <div class="small-text">
       Rohan made this. Somehow.
@@ -1303,6 +2031,7 @@
     </h1>
 
     <p>
+
       So you're probably wondering why there's an entire website
       with your name on it.
 
@@ -1313,20 +2042,29 @@
       <br>
 
       So here we are. 😭
+
     </p>
 
     <button
       class="btn"
-      onclick="scrollToLetter()"
+      onclick="scrollToSection('letter')"
     >
       Okay fine, open it 💜
     </button>
+
+    <div class="hero-warning">
+      ⚠ Warning: excessive amounts of affection ahead.
+    </div>
+
+    <div class="scroll-hint">
+      SCROLL ↓
+    </div>
 
   </section>
 
 
   <!-- =========================
-       LOVE LETTER
+       LETTER
   ========================= -->
 
   <section id="letter">
@@ -1423,10 +2161,10 @@
 
 
   <!-- =========================
-       KHUSHIIIII METER
+       KHUSHII METER
   ========================= -->
 
-  <section>
+  <section id="meter-section">
 
     <div class="small-text">
       Completely scientific research
@@ -1485,10 +2223,14 @@
 
 
   <!-- =========================
-       PHD CERTIFICATE
+       UNIVERSITY
+       CERTIFICATE UNCHANGED
   ========================= -->
 
-  <section class="phd-section">
+  <section
+    class="phd-section"
+    id="university"
+  >
 
     <div class="small-text">
       After years of extensive research
@@ -1508,8 +2250,6 @@
 
       <div class="certificate">
 
-        <!-- CERTIFICATE HEADER -->
-
         <div class="certificate-top">
 
           <div class="university">
@@ -1528,9 +2268,6 @@
 
           </div>
 
-
-          <!-- PHOTO -->
-
           <div class="certificate-photo">
 
             <img
@@ -1545,9 +2282,6 @@
           </div>
 
         </div>
-
-
-        <!-- CERTIFICATE CONTENT -->
 
         <div class="certificate-content">
 
@@ -1584,9 +2318,6 @@
             <strong>Doctor of Philosophy in Zoology.</strong>
           </p>
 
-
-          <!-- DETAILS -->
-
           <div class="certificate-details">
 
             <div class="certificate-detail">
@@ -1602,7 +2333,6 @@
 
             </div>
 
-
             <div class="certificate-detail">
 
               <strong>
@@ -1614,7 +2344,6 @@
               </span>
 
             </div>
-
 
             <div class="certificate-detail">
 
@@ -1629,9 +2358,6 @@
             </div>
 
           </div>
-
-
-          <!-- SIGNATURES -->
 
           <div class="certificate-bottom">
 
@@ -1653,7 +2379,6 @@
 
             </div>
 
-
             <div class="seal">
 
               UNIVERSITY<br>
@@ -1662,7 +2387,6 @@
               ✦ 2026 ✦
 
             </div>
-
 
             <div class="signature-container">
 
@@ -1684,7 +2408,6 @@
 
           </div>
 
-
           <div class="certificate-note">
             Honorary novelty certificate — awarded with love,
             absolutely no academic credit, and an unreasonable
@@ -1701,63 +2424,13 @@
 
 
   <!-- =========================
-       COMPLAINTS
+       INVESTIGATION
   ========================= -->
 
-  <section>
+  <section id="investigation">
 
     <div class="small-text">
-      I have some complaints
-    </div>
-
-    <h2 class="section-title">
-      Things you need to work on 😤
-    </h2>
-
-    <p class="section-subtitle">
-      I have identified several serious problems.
-      Unfortunately, I don't actually want you to fix them. 😏
-    </p>
-
-    <div class="complaints">
-
-      <button onclick="showComplaint(0)">
-        You're too talkative
-      </button>
-
-      <button onclick="showComplaint(1)">
-        You're too caring
-      </button>
-
-      <button onclick="showComplaint(2)">
-        You're too pretty
-      </button>
-
-      <button onclick="showComplaint(3)">
-        You make me miss you
-      </button>
-
-    </div>
-
-    <div
-      class="complaint-answer"
-      id="complaintAnswer"
-    >
-      Pick a complaint.
-      I'm very serious about this. 😤
-    </div>
-
-  </section>
-
-
-  <!-- =========================
-      KHUSHIIIII'S DAILY CRIMES
-  ========================= -->
-
-  <section>
-
-    <div class="small-text">
-      Additional evidence has been discovered
+      Classified Relationship Documents
     </div>
 
     <h2 class="section-title">
@@ -1766,64 +2439,188 @@
 
     <p class="section-subtitle">
       After an extensive investigation, we have uncovered
-      some highly suspicious daily activities.
+      several highly suspicious activities.
     </p>
 
-    <div class="letter" style="max-width: 750px;">
+    <div class="case-grid">
 
-      <h3 style="color:#e3b5ff; margin-bottom:20px;">
-        Exhibit A: The 2-Hour Workday ⏰
-      </h3>
+      <div
+        class="case-card"
+        onclick="showComplaint(0)"
+      >
 
-      <p>
-        Khushiiiii apparently goes to work for approximately
-        <strong>two whole hours</strong> and then returns home
-        like she just completed a 14-hour shift at a construction site. 😭
-      </p>
+        <div class="case-number">
+          Case #001
+        </div>
 
-      <br>
+        <h3>
+          Excessive Talking
+        </h3>
 
-      <h3 style="color:#e3b5ff; margin-bottom:20px;">
-        Exhibit B: The House Chore Situation 🧹
-      </h3>
+        <p>
+          Subject has been observed talking continuously
+          for periods exceeding scientifically acceptable limits.
+        </p>
 
-      <p>
-        Meanwhile, Mom is apparently running an entire household
-        while Khushiiiii is mysteriously unavailable whenever
-        there's a chore to be done.
-      </p>
+      </div>
 
-      <br>
+      <div
+        class="case-card"
+        onclick="showComplaint(1)"
+      >
 
-      <h3 style="color:#e3b5ff; margin-bottom:20px;">
-        Exhibit C: The Food Department 🍕
-      </h3>
+        <div class="case-number">
+          Case #002
+        </div>
 
-      <p>
-        And then there is the eating situation.
-        The amount of food consumed by this woman has caused
-        multiple departments to become concerned.
-      </p>
+        <h3>
+          Excessive Caring
+        </h3>
 
-      <br>
+        <p>
+          Subject repeatedly checks in, remembers small details,
+          and appears suspiciously invested in Rohan's happiness.
+        </p>
 
-      <p class="pink" style="font-size:20px;">
-        Official scientific conclusion:
-      </p>
+      </div>
 
-      <br>
+      <div
+        class="case-card"
+        onclick="showComplaint(2)"
+      >
 
-      <p>
-        She works for 2 hours, avoids chores, eats like she's
-        preparing for hibernation, talks approximately 47 hours
-        per day, and somehow still manages to be adorable.
-      </p>
+        <div class="case-number">
+          Case #003
+        </div>
 
-      <br>
+        <h3>
+          Being Too Pretty
+        </h3>
 
-      <p class="purple" style="font-size:20px;">
-        Unfortunately, we have decided to keep her anyway. 💜
-      </p>
+        <p>
+          Subject has repeatedly caused Rohan to forget
+          what he was saying mid-conversation.
+        </p>
+
+      </div>
+
+      <div
+        class="case-card"
+        onclick="showComplaint(3)"
+      >
+
+        <div class="case-number">
+          Case #004
+        </div>
+
+        <h3>
+          Making Rohan Miss Her
+        </h3>
+
+        <p>
+          Subject continues to exist at an inconvenient distance
+          and is therefore responsible for excessive missing.
+        </p>
+
+      </div>
+
+    </div>
+
+    <div
+      class="complaint-answer"
+      id="complaintAnswer"
+    >
+      Click a case file.
+      I'm very serious about this. 😤
+    </div>
+
+  </section>
+
+
+  <!-- =========================
+       DAILY CRIMES
+  ========================= -->
+
+  <section id="crimes">
+
+    <div class="small-text">
+      Additional evidence has been discovered
+    </div>
+
+    <h2 class="section-title">
+      Daily Crimes 🚨
+    </h2>
+
+    <p class="section-subtitle">
+      The investigation has uncovered further evidence
+      of suspicious behaviour.
+    </p>
+
+    <div class="investigation-file">
+
+      <div class="exhibit">
+
+        <h3>
+          Exhibit A: The 2-Hour Workday ⏰
+        </h3>
+
+        <p>
+          Khushiiiii apparently goes to work for approximately
+          <strong>two whole hours</strong> and then returns home
+          like she just completed a 14-hour shift at a construction site. 😭
+        </p>
+
+      </div>
+
+      <div class="exhibit">
+
+        <h3>
+          Exhibit B: The House Chore Situation 🧹
+        </h3>
+
+        <p>
+          Meanwhile, Mom is apparently running an entire household
+          while Khushiiiii is mysteriously unavailable whenever
+          there's a chore to be done.
+        </p>
+
+      </div>
+
+      <div class="exhibit">
+
+        <h3>
+          Exhibit C: The Food Department 🍕
+        </h3>
+
+        <p>
+          And then there is the eating situation.
+          The amount of food consumed by this woman has caused
+          multiple departments to become concerned.
+        </p>
+
+      </div>
+
+      <div class="exhibit">
+
+        <p class="pink" style="font-size:20px;">
+          Official scientific conclusion:
+        </p>
+
+        <br>
+
+        <p>
+          She works for 2 hours, avoids chores, eats like she's
+          preparing for hibernation, talks approximately 47 hours
+          per day, and somehow still manages to be adorable.
+        </p>
+
+        <br>
+
+        <p class="purple" style="font-size:20px;">
+          Unfortunately, we have decided to keep her anyway. 💜
+        </p>
+
+      </div>
 
     </div>
 
@@ -1831,18 +2628,23 @@
 
 
   <!-- =========================
-       DISTANCE
+       US
   ========================= -->
 
-  <section>
+  <section id="us">
 
     <div class="small-text">
-      The one annoying thing
+      The part where I get serious
     </div>
 
     <h2 class="section-title">
-      I wish you were closer 🌙
+      Us 🌙
     </h2>
+
+    <p class="section-subtitle">
+      Okay, enough making fun of you.
+      Here's the part I actually mean.
+    </p>
 
     <div class="distance-box">
 
@@ -1850,7 +2652,11 @@
 
         <div class="person">
 
-          <img class="photo" src="rohan.jpeg" alt="Rohan">
+          <img
+            class="photo"
+            src="rohan.jpeg"
+            alt="Rohan"
+          />
 
           <h3>
             Rohan
@@ -1862,7 +2668,6 @@
 
         </div>
 
-
         <div class="connection">
 
           <div class="line"></div>
@@ -1873,10 +2678,13 @@
 
         </div>
 
-
         <div class="person">
 
-          <img class="photo" src="khushi.jpeg" alt="Khushiiiii">
+          <img
+            class="photo"
+            src="khushi.jpeg"
+            alt="Khushiiiii"
+          />
 
           <h3>
             Khushiiiii
@@ -1890,17 +2698,462 @@
 
       </div>
 
-
       <p class="distance-quote">
 
         Being far away is pretty annoying.
 
-        <br>
+        <br><br>
 
         But I guess it makes me appreciate
         every conversation with you a little more.
 
+        <br><br>
+
+        And honestly...
+
+        <br>
+
+        I'm really glad you're the person
+        on the other side of that distance. 💜
+
       </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================
+       OUR STORY — SO FAR
+  ========================= -->
+
+  <section id="timeline">
+
+    <div class="small-text">
+      The story of how this actually started
+    </div>
+
+    <h2 class="section-title">
+      Our Story — So Far ✨
+    </h2>
+
+    <p class="section-subtitle">
+      From one exam in Gandhinagar to this website.
+      Somehow, this is how it happened.
+    </p>
+
+    <div class="timeline">
+
+      <div class="timeline-item">
+
+        <div class="timeline-dot"></div>
+
+        <div class="timeline-date">
+          February 2026
+        </div>
+
+        <h3>
+          Chapter 01 — An Exam Started It All
+        </h3>
+
+        <p>
+          Of course it started with an exam. 😂
+          Khushi went with her parents to Pravin Uncle's
+          house in Gandhinagar for an exam.
+        </p>
+
+        <br>
+
+        <p>
+          Somewhere along the way, Pravin Uncle — who apparently
+          considers himself the matchmaker of Chaudhary Samaj —
+          gave Khushi and her parents an introduction about
+          Rohan's Bade Papa.
+        </p>
+
+        <br>
+
+        <p>
+          And then, somehow, the conversation drifted toward Rohan.
+        </p>
+
+      </div>
+
+
+      <div class="timeline-item">
+
+        <div class="timeline-dot"></div>
+
+        <div class="timeline-date">
+          Chapter 02
+        </div>
+
+        <h3>
+          And Then Came The OG Bio Datas
+        </h3>
+
+        <p>
+          At that point, neither Rohan nor Khushi was really
+          thinking about marriage.
+        </p>
+
+        <br>
+
+        <p>
+          But somehow they both ended up making their own
+          bio datas.
+        </p>
+
+        <br>
+
+        <p>
+          Then came the exchange.
+          Savita Aunty, Pravin Uncle's wife, exchanged the
+          bio datas.
+        </p>
+
+        <br>
+
+        <p>
+          Rohan got Khushi's bio data from her FIA,
+          Pravinaben.
+          Khushi got a glimpse of Rohan's bio data from
+          her mother — although she didn't actually receive
+          the file on her phone.
+        </p>
+
+        <br>
+
+        <p>
+          And somehow...
+          they both kinda liked what they saw.
+        </p>
+
+      </div>
+
+
+      <div class="timeline-item">
+
+        <div class="timeline-dot"></div>
+
+        <div class="timeline-date">
+          February — July 2026
+        </div>
+
+        <h3>
+          Chapter 03 — The Families Already Knew
+        </h3>
+
+        <p>
+          Khushi was focused on her studies, so there wasn't
+          really any talking between the two of them yet.
+        </p>
+
+        <br>
+
+        <p>
+          But the story was quietly moving in the background.
+        </p>
+
+        <br>
+
+        <p>
+          While Khushi was still in India, she got the chance
+          to meet Mrs. Anjanaben Chaudhary — Rohan's mom.
+        </p>
+
+        <br>
+
+        <p>
+          And this wasn't exactly a meeting between complete
+          strangers.
+          The families had a past.
+          They had known each other since they were kids.
+        </p>
+
+        <br>
+
+        <p>
+          The families liked each other.
+          So eventually, it came down to two people:
+          Rohan and Khushi.
+        </p>
+
+      </div>
+
+
+      <div class="timeline-item">
+
+        <div class="timeline-dot"></div>
+
+        <div class="timeline-date">
+          July 15, 2026
+        </div>
+
+        <h3>
+          Chapter 04 — "Khushi Is Back"
+        </h3>
+
+        <p>
+          Rohan was in Canada, as he had been throughout
+          this whole story.
+        </p>
+
+        <br>
+
+        <p>
+          Then, on July 15, Rohan got a call from his mom:
+          Khushi was back in town.
+        </p>
+
+        <br>
+
+        <p>
+          She had been in Delhi for her studies,
+          and now her dad wanted to talk to Rohan.
+        </p>
+
+        <br>
+
+        <p>
+          Rohan's first thought was basically:
+          finally, I might actually get to talk to Khushi.
+        </p>
+
+        <br>
+
+        <p>
+          Excited?
+          Absolutely.
+          Nervous?
+          Just wait.
+        </p>
+
+      </div>
+
+
+      <div class="timeline-item">
+
+        <div class="timeline-dot"></div>
+
+        <div class="timeline-date">
+          July 18, 2026
+        </div>
+
+        <h3>
+          Chapter 05 — The Dad Call
+        </h3>
+
+        <p>
+          The day of the meeting finally came.
+        </p>
+
+        <br>
+
+        <p>
+          And suddenly Rohan wasn't thinking about talking
+          to Khushi anymore.
+        </p>
+
+        <p>
+          He was thinking:
+          <strong>
+            "I'm about to talk to Khushi's dad."
+          </strong>
+        </p>
+
+        <br>
+
+        <p>
+          Khushi's entire family was on the call.
+        </p>
+
+        <br>
+
+        <p>
+          Meanwhile, Rohan's family was at a party in Dela.
+          So there was basically no family support on his side. 😭
+        </p>
+
+        <br>
+
+        <p>
+          Somehow, though...
+          the conversation went well.
+        </p>
+
+      </div>
+
+
+      <div class="timeline-item">
+
+        <div class="timeline-dot"></div>
+
+        <div class="timeline-date">
+          July 2026
+        </div>
+
+        <h3>
+          Chapter 06 — Finally, We Talked
+        </h3>
+
+        <p>
+          And finally...
+          Rohan and Khushi actually started talking.
+        </p>
+
+        <br>
+
+        <p>
+          They started learning about each other,
+          talking about their lives, their families,
+          and everything in between.
+        </p>
+
+        <br>
+
+        <p>
+          And yes, technically "they talked."
+        </p>
+
+        <br>
+
+        <p>
+          But if we're being honest...
+          it was mostly Khushi talking
+          and Rohan listening. 😂
+        </p>
+
+        <br>
+
+        <p>
+          Which, apparently, worked perfectly.
+        </p>
+
+      </div>
+
+
+      <div class="timeline-item">
+
+        <div class="timeline-dot"></div>
+
+        <div class="timeline-date">
+          August 18, 2026
+        </div>
+
+        <h3>
+          Chapter 07 — A Month Later
+        </h3>
+
+        <p>
+          Somewhere along the way, they got closer.
+        </p>
+
+        <br>
+
+        <p>
+          One conversation became many.
+          Many became a routine.
+          And before they really knew it,
+          a month had passed.
+        </p>
+
+        <br>
+
+        <p>
+          Rohan is still in Canada.
+          Khushi is still Khushi.
+          She's still talking.
+          Rohan is still listening.
+        </p>
+
+        <br>
+
+        <p>
+          And on August 18, 2026,
+          Rohan is sitting here making an entire website
+          about how all of this started.
+        </p>
+
+        <br>
+
+        <p class="purple" style="font-size:20px;">
+          And that's where we are right now. 💜
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================
+       ARCHIVE
+  ========================= -->
+
+  <section id="archive">
+
+    <div class="small-text">
+      The things worth keeping
+    </div>
+
+    <h2 class="section-title">
+      The Archive 📸
+    </h2>
+
+    <p class="section-subtitle">
+      A little collection of the people, moments,
+      and evidence that somehow got us here.
+    </p>
+
+    <div class="photo-grid">
+
+      <div class="photo-card">
+
+        <img
+          src="khushi.jpeg"
+          alt="Khushi Chaudhary"
+        />
+
+        <div class="photo-caption">
+          Archive 01 — Khushi.
+        </div>
+
+      </div>
+
+
+      <div class="photo-card">
+
+        <img
+          src="rohan.jpeg"
+          alt="Rohan"
+        />
+
+        <div class="photo-caption">
+          Archive 02 — Rohan, currently in Canada.
+        </div>
+
+      </div>
+
+
+      <div class="photo-card">
+
+        <div class="photo-placeholder">
+
+          <span>📷</span>
+
+          <p>
+            Future memory goes here.
+          </p>
+
+        </div>
+
+        <div class="photo-caption">
+          Archive 03 — Reserved for a memory we haven't made yet.
+        </div>
+
+      </div>
 
     </div>
 
@@ -1911,7 +3164,10 @@
        SECRET
   ========================= -->
 
-  <section class="secret-section">
+  <section
+    class="secret-section"
+    id="secret"
+  >
 
     <div class="small-text">
       Okay, last thing
@@ -1928,10 +3184,9 @@
       Don't click this 👀
     </button>
 
-
     <div
       class="secret-message"
-      id="secret"
+      id="secretMessage"
     >
 
       <h2>
@@ -1967,7 +3222,11 @@
 
       <p>
         So yeah...
+      </p>
 
+      <br>
+
+      <p>
         I guess Pravin uncle did
         something right. 😂
       </p>
@@ -1984,6 +3243,47 @@
 
 
   <!-- =========================
+       EASTER EGG MODAL
+  ========================= -->
+
+  <div
+    class="egg-message"
+    id="eggMessage"
+    onclick="closeEgg(event)"
+  >
+
+    <div class="egg-card">
+
+      <h2>
+        You found it. 👀
+      </h2>
+
+      <p>
+        This wasn't supposed to be here.
+      </p>
+
+      <p>
+        But since you found it...
+      </p>
+
+      <p class="pink">
+        I guess you deserve another reminder
+        that you're pretty special. 💜
+      </p>
+
+      <button
+        class="btn"
+        onclick="closeEgg(event)"
+      >
+        Okay okay, I'm leaving 😭
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <!-- =========================
        FOOTER
   ========================= -->
 
@@ -1995,6 +3295,15 @@
 
     for the girl who talks too much
     but somehow gets away with it. 💜
+
+    <br><br>
+
+    <span
+      style="cursor:pointer;"
+      onclick="secretEgg()"
+    >
+      ✦
+    </span>
 
   </footer>
 
@@ -2038,22 +3347,164 @@
         Math.random() * 4 + "s";
 
       starsContainer.appendChild(star);
+
     }
 
 
     /* =========================
-       SCROLL TO LETTER
+       HEADER / NAV
     ========================= */
 
-    function scrollToLetter() {
+    const header =
+      document.getElementById("siteHeader");
 
-      document
-        .getElementById("letter")
-        .scrollIntoView({
-          behavior: "smooth"
-        });
+    const nav =
+      document.getElementById("nav");
+
+    const progressBar =
+      document.getElementById("progressBar");
+
+    function toggleMenu() {
+
+      nav.classList.toggle("open");
+
+    }
+
+
+    /* =========================
+       SCROLL PROGRESS
+    ========================= */
+
+    window.addEventListener(
+      "scroll",
+      () => {
+
+        const scrollTop =
+          window.scrollY;
+
+        const height =
+          document.documentElement.scrollHeight -
+          window.innerHeight;
+
+        const progress =
+          (scrollTop / height) * 100;
+
+        progressBar.style.width =
+          progress + "%";
+
+        if (scrollTop > 20) {
+
+          header.classList.add(
+            "scrolled"
+          );
+
+        } else {
+
+          header.classList.remove(
+            "scrolled"
+          );
+
+        }
+
+      }
+    );
+
+
+    /* =========================
+       ACTIVE NAV
+    ========================= */
+
+    const sections =
+      document.querySelectorAll(
+        "section[id]"
+      );
+
+    const navLinks =
+      document.querySelectorAll(
+        ".nav a"
+      );
+
+    const observer =
+      new IntersectionObserver(
+        entries => {
+
+          entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+
+              navLinks.forEach(link => {
+
+                link.classList.remove(
+                  "active"
+                );
+
+                if (
+                  link.getAttribute("href") ===
+                  "#" + entry.target.id
+                ) {
+
+                  link.classList.add(
+                    "active"
+                  );
+
+                }
+
+              });
+
+            }
+
+          });
+
+        },
+        {
+          threshold: 0.35
+        }
+      );
+
+    sections.forEach(section => {
+
+      observer.observe(section);
+
+    });
+
+
+    /* =========================
+       CLOSE MOBILE NAV
+    ========================= */
+
+    navLinks.forEach(link => {
+
+      link.addEventListener(
+        "click",
+        () => {
+
+          nav.classList.remove(
+            "open"
+          );
+
+        }
+      );
+
+    });
+
+
+    /* =========================
+       SCROLL TO SECTION
+    ========================= */
+
+    function scrollToSection(id) {
+
+      const target =
+        document.getElementById(id);
+
+      if (!target) return;
+
+      target.scrollIntoView({
+        behavior: "smooth"
+      });
 
       createHearts(8);
+
     }
 
 
@@ -2069,7 +3520,6 @@
         Math.floor(
           Math.random() * 8
         ) + 3;
-
 
       const fill =
         document.getElementById(
@@ -2095,7 +3545,6 @@
         document.getElementById(
           "meterResult"
         );
-
 
       if (talking < 100) {
 
@@ -2127,7 +3576,9 @@
           "Khushiiiii has entered unlimited talking mode. Rohan has accepted his fate. 😭";
 
         createHearts(15);
+
       }
+
     }
 
 
@@ -2155,8 +3606,8 @@
           "complaintAnswer"
         );
 
-      answer.style.opacity = "0";
-
+      answer.style.opacity =
+        "0";
 
       setTimeout(() => {
 
@@ -2168,8 +3619,8 @@
 
       }, 200);
 
-
       createHearts(5);
+
     }
 
 
@@ -2181,13 +3632,14 @@
 
       const secret =
         document.getElementById(
-          "secret"
+          "secretMessage"
         );
 
-      secret.classList.add("show");
+      secret.classList.add(
+        "show"
+      );
 
       createHearts(20);
-
 
       setTimeout(() => {
 
@@ -2197,6 +3649,7 @@
         });
 
       }, 300);
+
     }
 
 
@@ -2228,35 +3681,32 @@
             ? "💜"
             : "♡";
 
-
         heart.style.left =
           Math.random() * 100 +
           "vw";
-
 
         heart.style.animationDuration =
           4 +
           Math.random() * 4 +
           "s";
 
-
         heart.style.fontSize =
           12 +
           Math.random() * 20 +
           "px";
 
-
         document.body.appendChild(
           heart
         );
-
 
         setTimeout(() => {
 
           heart.remove();
 
         }, 8000);
+
       }
+
     }
 
 
@@ -2275,6 +3725,191 @@
       }
 
     }, 2500);
+
+
+    /* =========================
+       MUSIC
+    ========================= */
+
+    const bgMusic =
+      document.getElementById(
+        "bgMusic"
+      );
+
+    const musicBtn =
+      document.getElementById(
+        "musicBtn"
+      );
+
+
+    function toggleMusic() {
+
+      if (bgMusic.paused) {
+
+        bgMusic.play()
+          .then(() => {
+
+            musicBtn.innerText =
+              "🔊";
+
+            musicBtn.title =
+              "Pause Music";
+
+            createHearts(3);
+
+          })
+          .catch(error => {
+
+            console.log(
+              "Music could not be played:",
+              error
+            );
+
+          });
+
+      } else {
+
+        bgMusic.pause();
+
+        musicBtn.innerText =
+          "♫";
+
+        musicBtn.title =
+          "Play Music";
+
+      }
+
+    }
+
+
+    bgMusic.addEventListener(
+      "play",
+      () => {
+
+        musicBtn.innerText =
+          "🔊";
+
+        musicBtn.title =
+          "Pause Music";
+
+      }
+    );
+
+
+    bgMusic.addEventListener(
+      "pause",
+      () => {
+
+        musicBtn.innerText =
+          "♫";
+
+        musicBtn.title =
+          "Play Music";
+
+      }
+    );
+
+
+    /* =========================
+       EASTER EGG
+    ========================= */
+
+    let logoClicks = 0;
+
+    document
+      .querySelector(".logo")
+      .addEventListener(
+        "click",
+        function() {
+
+          logoClicks++;
+
+          if (logoClicks >= 5) {
+
+            secretEgg();
+
+            logoClicks = 0;
+
+          }
+
+        }
+      );
+
+
+    function secretEgg() {
+
+      const egg =
+        document.getElementById(
+          "eggMessage"
+        );
+
+      egg.classList.add(
+        "show"
+      );
+
+      createHearts(15);
+
+    }
+
+
+    function closeEgg(event) {
+
+      if (
+        event.target.id ===
+        "eggMessage" ||
+        event.target.tagName ===
+        "BUTTON"
+      ) {
+
+        document
+          .getElementById(
+            "eggMessage"
+          )
+          .classList.remove(
+            "show"
+          );
+
+      }
+
+    }
+
+
+    /* =========================
+       KONAMI-STYLE SECRET
+    ========================= */
+
+    let secretCode = "";
+
+    document.addEventListener(
+      "keydown",
+      event => {
+
+        secretCode +=
+          event.key.toLowerCase();
+
+        if (
+          secretCode.length > 20
+        ) {
+
+          secretCode =
+            secretCode.slice(-20);
+
+        }
+
+        if (
+          secretCode.includes(
+            "khushiiiii"
+          )
+        ) {
+
+          secretEgg();
+
+          secretCode = "";
+
+        }
+
+      }
+    );
 
   </script>
 
